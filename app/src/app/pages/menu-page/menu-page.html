@@ -1,0 +1,36 @@
+<h2>Меню</h2>
+<div class="menu-header">
+  <div>Раздел: {{ currentSectionTitle }}</div>
+  <div>Выбрано пунктов: {{ selectedCount }}</div>
+  <div>Общее значение: {{ totalValue }}</div>
+</div>
+
+<div class="menu-layout">
+  <aside class="menu-sections">
+    <ul>
+      <li
+        *ngFor="let section of sections"
+        (click)="onSectionClick(section.id)"
+        [class.active]="section.id === currentSectionId"
+      >
+        {{ section.title }}
+      </li>
+    </ul>
+  </aside>
+
+  <section class="menu-items">
+    <h3>{{ currentSectionTitle }}</h3>
+    <ul>
+      <li *ngFor="let item of items">
+        <label>
+          <input
+            type="checkbox"
+            [checked]="isItemSelected(item.id)"
+            (change)="onToggleItem(item.id, $event.target.checked)"
+          />
+          {{ item.label }} — value: {{ item.value }}
+        </label>
+      </li>
+    </ul>
+  </section>
+</div>
